@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Life ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Anek+Devanagari:wght@600&family=Great+Vibes&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Falling Roses & Hearts Animation */
+        .rose {
+            position: absolute;
+            top: -10%;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .container {
+            width: 85%;
+            max-width: 450px;
+            padding: 35px 25px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            position: relative;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .active {
+            display: block;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .emotional-text {
+            color: #333;
+            line-height: 1.7;
+            font-size: 14px;
+            text-align: justify;
+            padding: 0 10px;
+        }
+
+        .shayari-box {
+            font-family: 'Anek Devanagari', sans-serif;
+            font-size: 20px;
+            color: #d81b60;
+            line-height: 1.8;
+            margin: 20px 0;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        .photo-frame {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .couple-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 6px solid white;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(216, 27, 96, 0.4);
+        }
+
+        .couple-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 34px;
+            color: #ad1457;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .btn {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ad1457;
+            transform: translateY(-3px);
+        }
+
+        .icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div id="screen1" class="screen active">
+            <span class="icon">🌹</span>
+            <h1>Happy New Year Meri Pyari Babu!</h1>
+            <p>You are the most beautiful part of my life. Aditya has a little surprise for you...</p>
+            <button class="btn" onclick="nextScreen(2)">Open It ✨</button>
+        </div>
+
+        <div id="screen2" class="screen">
+            <span class="icon">💖</span>
+            <h1>My Everything...</h1>
+            <div class="emotional-text">
+                As we step out of 2025, I’ve been thinking about what made this year truly worth living, and the answer
+                has always been you, Anamika. You aren't just my girlfriend; you are the peace in my chaos and the light
+                in my darkest days. Every time I hear your voice or see your smile, my heart finds a reason to beat
+                faster and feel safe at the same time. I promise to cherish us forever. Thank you for staying by my
+                side. You are my soulmate and my greatest blessing. I love you more than words can express.
+            </div>
+            <button class="btn" onclick="nextScreen(3)">Next... 👣</button>
+        </div>
+
+        <div id="screen3" class="screen">
+            <span class="icon">📜</span>
+            <h1>My Promise To You</h1>
+            <div class="shayari-box">
+                तुम्हें लेकर कभी मेरा ख्याल नहीं बदलेगा,<br>
+                यूँ तो साल बहुत बदलेंगे,<br>
+                मगर मेरा प्यार नहीं बदलेगा।
+            </div>
+            <button class="btn" onclick="showFinal()">Our Moment ❤️</button>
+        </div>
+
+        <div id="screen4" class="screen">
+            <div class="photo-frame">
+                <img src="https://images.unsplash.com/photo-1615966650071-855b15f29ad1?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c3Vuc2V0JTIwY291cGxlfGVufDB8fDB8fHww" alt="Aditya & Anamika" class="couple-photo">
+            </div>
+
+            <div class="couple-names">
+                Aditya ❤️ Anamika
+            </div>
+
+            <h1>Happy New Year 2026!</h1>
+            <p>❤️ I WANT TO SPENT MY WHOLE LIFE WITH YOU. ❤️</p>
+            <button class="btn" onclick="restart()">See it again 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        function createRose() {
+            const elements = ['🌹', '🌸', '❤️', '✨'];
+            const el = document.createElement('div');
+            el.classList.add('rose');
+            el.innerText = elements[Math.floor(Math.random() * elements.length)];
+            el.style.left = Math.random() * 100 + "vw";
+            el.style.animationDuration = Math.random() * 3 + 3 + "s";
+            el.style.fontSize = Math.random() * 15 + 15 + "px";
+            el.style.opacity = Math.random();
+            document.body.appendChild(el);
+            setTimeout(() => { el.remove(); }, 6000);
+        }
+        setInterval(createRose, 350);
+
+        function nextScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + num).classList.add('active');
+        }
+
+        function showFinal() {
+            nextScreen(4);
+            var end = Date.now() + (5 * 1000);
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#d81b60', '#ffffff'] });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#d81b60', '#ffffff'] });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+
+        function restart() { nextScreen(1); }
+    </script>
+</body>
+
+</html>
